@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  merge_group:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -31,12 +33,14 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - run: corepack enable
 
-      - run: npm ci
+      - run: npm ci --no-audit --no-fund
       - run: npm install --no-save --ignore-scripts eslint@${{ matrix.eslint }} @eslint/js@${{ matrix.eslint }}
       - run: npm run check
 
   runtime-compat:
+    if: github.event_name != 'pull_request'
     name: Node ${{ matrix.node }} / ESLint ${{ matrix.eslint }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -54,8 +58,9 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           cache: npm
+      - run: corepack enable
 
-      - run: npm ci
+      - run: npm ci --no-audit --no-fund
       - run: npm install --no-save --ignore-scripts eslint@${{ matrix.eslint }} @eslint/js@${{ matrix.eslint }}
       - run: npm run check
 
