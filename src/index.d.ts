@@ -43,12 +43,17 @@ export interface JstPolicy {
 		statePackages: readonly string[]
 	}
 	limits: {
+		cognitiveComplexity: number
 		complexity: number
 		maxDepth: number
+		maxExpressionComplexity: number
+		maxLineLength: number
 		maxLines: number
 		maxLinesPerFunction: number
+		maxNestedCallbacks: number
 		maxParams: number
 		maxPublicApiExports: number
+		maxStatements: number
 	}
 	performance: {
 		budgets: {

@@ -15,7 +15,8 @@ export async function loadPolicy(root) {
 			continue
 		}
 		const module = await import(pathToFileURL(path).href)
-		return normalizePolicy(module.default ?? {})
+		const loaded = module.default ?? {}
+		return Object.isFrozen(loaded) ? loaded : normalizePolicy(loaded)
 	}
 	return normalizePolicy({})
 }
