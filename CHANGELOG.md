@@ -2,6 +2,12 @@
 
 Notable changes to `@jst-stack/eslint-plugin` are documented here.
 
+## 1.0.0
+
+- Compose the released `@jst-stack/eslint-plugin-architecture` and `@jst-stack/eslint-plugin-quality` 1.0.0 profiles behind one `defineConfig` entry point.
+- Extend the policy schema with the quality profiles and per-rule severity overrides.
+- Accept a normalized quality policy without re-validating it against the architecture-only schema.
+
 ## 0.5.4
 
 - Require Node.js 22.18.0 or newer, where type stripping for `.ts` ESLint configs is available.
