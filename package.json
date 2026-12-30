@@ -1,6 +1,6 @@
 {
 	"name": "@jst-stack/eslint-plugin",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"description": "Compatibility bundle for JST architecture and source-quality ESLint plugins.",
 	"type": "module",
 	"license": "MIT",
@@ -13,6 +13,7 @@
 			"import": "./src/index.mjs"
 		},
 		"./package.json": "./package.json",
+		"./diagnostics": "./src/diagnostics/diagnostics.export.mjs",
 		"./schema": "./schema/jst-policy.schema.json"
 	},
 	"bin": {
@@ -64,7 +65,7 @@
 		"react"
 	],
 	"dependencies": {
-		"@jst-stack/eslint-plugin-architecture": "^1.0.0",
+		"@jst-stack/eslint-plugin-architecture": "^1.1.0",
 		"@jst-stack/eslint-plugin-quality": "^1.0.0",
 		"@typescript-eslint/parser": "^8.71.2",
 		"eslint-plugin-import-x": "^4.17.1"

@@ -1,15 +1,12 @@
-# `jst/effects-at-boundary`
+<!-- docs:generated:package-rule-projection -->
+# jst/effects-at-boundary
 
-Keeps network, browser, persistence, and SDK effects inside repository or infrastructure adapters.
+Keep browser and network effects behind adapters.
 
-```ts
-// valid: entity repository adapter
-// src/entities/order/repository/order.repository.ts
-export const loadOrder = () => fetch('/api/order')
+- Identifier: jst/effects-at-boundary
+- Prohibition: An effect from effects.catalog invoked outside the roles the catalog allows.
+- Repair command: npm run lint:architecture
+- Canonical entry: https://github.com/jst-stack/jst/blob/main/docs/reference/architecture-rules.md#jsteffects-at-boundary
+- Owning package: @jst-stack/eslint-plugin
 
-// invalid: domain model performs I/O
-// src/entities/order/model/order.model.ts
-export const loadOrder = () => fetch('/api/order')
-```
-
-Configure effect packages, globals, and constructors under `effects` in `jst.config.ts`.
+This page is generated from js-template/docs/reference/rules.catalog.json. Edit the catalog and run npm run docs:generate in the template repository.

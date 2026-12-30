@@ -1,17 +1,12 @@
-# `jst/ui-contract`
+<!-- docs:generated:package-rule-projection -->
+# jst/ui-contract
 
-Keeps `*.component.tsx` modules props-driven: no async orchestration, state-manager imports, aggregation, or combinations of boolean variant props.
+Keep view modules independent from orchestration dependencies.
 
-```tsx
-// valid
-export function OrderList({ items, onSelect }: OrderListProps) {
-  return items.map(item => <button onClick={() => onSelect(item.id)}>{item.name}</button>)
-}
+- Identifier: jst/ui-contract
+- Prohibition: A view module importing a state package or an orchestration module.
+- Repair command: npm run lint:architecture
+- Canonical entry: https://github.com/jst-stack/jst/blob/main/docs/reference/architecture-rules.md#jstui-contract
+- Owning package: @jst-stack/eslint-plugin
 
-// invalid: async orchestration belongs in an entry/store/service
-export async function OrderList() {
-  return fetch('/api/orders')
-}
-```
-
-Configure state packages, calculation methods, and variant names under `ui` in `jst.config.ts`.
+This page is generated from js-template/docs/reference/rules.catalog.json. Edit the catalog and run npm run docs:generate in the template repository.

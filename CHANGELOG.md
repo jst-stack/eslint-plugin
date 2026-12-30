@@ -2,6 +2,11 @@
 
 Notable changes to `@jst-stack/eslint-plugin` are documented here.
 
+## 1.1.0
+
+- Re-export the architecture diagnostic catalogue through the `./diagnostics` entry point.
+- Compose `@jst-stack/eslint-plugin-architecture` 1.1.0 and point the rule pointer pages at the canonical documentation.
+
 ## 1.0.0
 
 - Compose the released `@jst-stack/eslint-plugin-architecture` and `@jst-stack/eslint-plugin-quality` 1.0.0 profiles behind one `defineConfig` entry point.

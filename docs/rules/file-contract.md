@@ -1,12 +1,12 @@
-# `jst/file-contract`
+<!-- docs:generated:package-rule-projection -->
+# jst/file-contract
 
-Enforces `<lowerCamelName>.<role>.<extension>`, configured role directories, slice names, and test suffixes.
+Enforce JST file roles and slice structure.
 
-```text
-valid:   src/entities/order/model/order.model.ts
-valid:   src/entities/order/__tests__/order.model.test.ts
-invalid: src/entities/order/ui/Order.tsx
-invalid: src/entities/order/ui/order.service.ts
-```
+- Identifier: jst/file-contract
+- Prohibition: A file name, role directory, slice directory or unknown directory outside the conventions in files.roles and files.sliceDirectories.
+- Repair command: npm run lint:architecture
+- Canonical entry: https://github.com/jst-stack/jst/blob/main/docs/reference/architecture-rules.md#jstfile-contract
+- Owning package: @jst-stack/eslint-plugin
 
-Configure roles, directories, framework files, and test suffixes under `files` in `jst.config.ts`.
+This page is generated from js-template/docs/reference/rules.catalog.json. Edit the catalog and run npm run docs:generate in the template repository.

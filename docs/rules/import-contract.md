@@ -1,14 +1,12 @@
-# `jst/import-contract`
+<!-- docs:generated:package-rule-projection -->
+# jst/import-contract
 
-Enforces configured layer direction, sibling-slice isolation, state ownership, and `<slice>.public.ts` entry points.
+Enforce exact layer direction and slice isolation.
 
-```ts
-// valid: features consume an entity public API
-import { Order } from '@/entities/order/order.public'
+- Identifier: jst/import-contract
+- Prohibition: An import that breaks the layer direction in imports.layers, crosses slice boundaries without the public API suffix, or imports a state package where it is forbidden.
+- Repair command: npm run lint:architecture
+- Canonical entry: https://github.com/jst-stack/jst/blob/main/docs/reference/architecture-rules.md#jstimport-contract
+- Owning package: @jst-stack/eslint-plugin
 
-// invalid: private entity implementation and upward dependency
-import { Order } from '@/entities/order/model/order.model'
-import { CheckoutPage } from '@/pages/checkout/checkout.public'
-```
-
-Configure `imports` in `jst.config.ts`. The same boundaries apply to tests: a test may use private files from its own slice, but cross-slice fixtures and doubles must come through a public API or be owned locally by the consumer.
+This page is generated from js-template/docs/reference/rules.catalog.json. Edit the catalog and run npm run docs:generate in the template repository.
