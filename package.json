@@ -65,7 +65,7 @@
 		"react"
 	],
 	"dependencies": {
-		"@jst-stack/eslint-plugin-architecture": "^1.0.0",
+		"@jst-stack/eslint-plugin-architecture": "^1.1.0",
 		"@jst-stack/eslint-plugin-quality": "^1.0.0",
 		"@typescript-eslint/parser": "^8.71.2",
 		"eslint-plugin-import-x": "^4.17.1"
